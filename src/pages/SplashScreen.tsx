@@ -9,7 +9,7 @@ export default function SplashScreen() {
   useEffect(() => {
     const timer = setTimeout(() => {
       navigate('/onboarding');
-    }, 2500);
+    }, 7000);
     return () => clearTimeout(timer);
   }, [navigate]);
 
