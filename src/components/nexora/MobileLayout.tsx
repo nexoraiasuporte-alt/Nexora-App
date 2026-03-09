@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import {
   Home,
   Dumbbell,
-  TrendingUp,
+  UtensilsCrossed,
   Bot,
   User,
 } from 'lucide-react';
@@ -16,7 +16,7 @@ interface MobileLayoutProps {
 const navItems = [
   { icon: Home, label: 'Início', path: '/dashboard' },
   { icon: Dumbbell, label: 'Treino', path: '/treino' },
-  { icon: TrendingUp, label: 'Progresso', path: '/progresso' },
+  { icon: UtensilsCrossed, label: 'Nutri', path: '/nutri' },
   { icon: Bot, label: 'Coach', path: '/coach' },
   { icon: User, label: 'Perfil', path: '/perfil' },
 ];

@@ -16,6 +16,7 @@ import Loja from './pages/Loja';
 import Planos from './pages/Planos';
 import IAChat from './pages/IAChat';
 import Coach from './pages/Coach';
+import NutriIA from './pages/NutriIA';
 import Perfil from './pages/Perfil';
 
 export function App() {
@@ -50,6 +51,7 @@ export function App() {
         <Route path="/planos" element={<Planos />} />
         <Route path="/ia" element={<IAChat />} />
         <Route path="/coach" element={<Coach />} />
+        <Route path="/nutri" element={<NutriIA />} />
         <Route path="/perfil" element={<Perfil />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
