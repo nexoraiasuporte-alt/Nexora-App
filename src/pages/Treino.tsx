@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Dumbbell,
@@ -10,19 +10,80 @@ import {
   ChevronLeft,
   Timer,
   RotateCcw,
+  RefreshCw,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MobileLayout } from '@/components/nexora/MobileLayout';
 import { todayWorkout } from '@/lib/nexora-data';
 import { toast } from 'sonner';
 
+const workoutAlternatives = [
+  {
+    name: 'Treino B - Costas e Bíceps',
+    duration: 55,
+    exercises: [
+      { name: 'Puxada Frontal', sets: 4, reps: '10-12', rest: '60s', muscle: 'Costas', done: false },
+      { name: 'Remada Curvada', sets: 4, reps: '8-10', rest: '60s', muscle: 'Costas', done: false },
+      { name: 'Pulldown', sets: 3, reps: '12-15', rest: '45s', muscle: 'Costas', done: false },
+      { name: 'Rosca Direta', sets: 3, reps: '10-12', rest: '45s', muscle: 'Bíceps', done: false },
+      { name: 'Rosca Martelo', sets: 3, reps: '12', rest: '45s', muscle: 'Bíceps', done: false },
+      { name: 'Rosca Concentrada', sets: 3, reps: '12', rest: '45s', muscle: 'Bíceps', done: false },
+    ],
+  },
+  {
+    name: 'Treino C - Pernas e Glúteos',
+    duration: 60,
+    exercises: [
+      { name: 'Agachamento Livre', sets: 4, reps: '8-10', rest: '90s', muscle: 'Quadríceps', done: false },
+      { name: 'Leg Press', sets: 4, reps: '12-15', rest: '60s', muscle: 'Quadríceps', done: false },
+      { name: 'Cadeira Extensora', sets: 3, reps: '15', rest: '45s', muscle: 'Quadríceps', done: false },
+      { name: 'Stiff', sets: 4, reps: '10-12', rest: '60s', muscle: 'Posterior', done: false },
+      { name: 'Cadeira Flexora', sets: 3, reps: '12', rest: '45s', muscle: 'Posterior', done: false },
+      { name: 'Panturrilha', sets: 4, reps: '20', rest: '30s', muscle: 'Panturrilha', done: false },
+    ],
+  },
+  {
+    name: 'Treino D - Ombros e Trapézio',
+    duration: 50,
+    exercises: [
+      { name: 'Desenvolvimento', sets: 4, reps: '8-10', rest: '60s', muscle: 'Ombro', done: false },
+      { name: 'Elevação Lateral', sets: 4, reps: '12-15', rest: '45s', muscle: 'Ombro', done: false },
+      { name: 'Elevação Frontal', sets: 3, reps: '12', rest: '45s', muscle: 'Ombro', done: false },
+      { name: 'Remada Alta', sets: 3, reps: '12', rest: '45s', muscle: 'Trapézio', done: false },
+      { name: 'Encolhimento', sets: 4, reps: '15', rest: '30s', muscle: 'Trapézio', done: false },
+      { name: 'Face Pull', sets: 3, reps: '15', rest: '45s', muscle: 'Ombro', done: false },
+    ],
+  },
+];
+
+function formatTime(seconds: number) {
+  const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+  const s = (seconds % 60).toString().padStart(2, '0');
+  return `${m}:${s}`;
+}
+
 export default function Treino() {
   const navigate = useNavigate();
+  const [currentWorkout, setCurrentWorkout] = useState(todayWorkout);
   const [exercises, setExercises] = useState(todayWorkout.exercises);
   const [activeExercise, setActiveExercise] = useState<number | null>(null);
   const [workoutStarted, setWorkoutStarted] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [activeDay, setActiveDay] = useState<number>(0);
+  const [elapsed, setElapsed] = useState(0);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => {
+    if (workoutStarted) {
+      intervalRef.current = setInterval(() => setElapsed((s) => s + 1), 1000);
+    } else {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+      setElapsed(0);
+    }
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, [workoutStarted]);
 
   const completedCount = exercises.filter((e) => e.done).length;
   const progress = (completedCount / exercises.length) * 100;
@@ -35,8 +96,22 @@ export default function Treino() {
 
   const handleComplete = () => {
     setCompleted(true);
+    if (intervalRef.current) clearInterval(intervalRef.current);
     toast.success('Treino concluído! +35 XP +23 pontos', {
       description: 'Continue assim e alcance o próximo nível!',
+    });
+  };
+
+  const handleNewWorkout = () => {
+    const alternatives = workoutAlternatives.filter((w) => w.name !== currentWorkout.name);
+    const next = alternatives[Math.floor(Math.random() * alternatives.length)];
+    setCurrentWorkout(next as typeof currentWorkout);
+    setExercises(next.exercises);
+    setActiveExercise(null);
+    setWorkoutStarted(false);
+    setElapsed(0);
+    toast.success('Novo treino gerado!', {
+      description: `${next.name} — ${next.duration} minutos`,
     });
   };
 
@@ -73,7 +148,7 @@ export default function Treino() {
             </div>
             <div className="bg-card rounded-2xl p-4 flex-1 border border-border text-center">
               <Clock size={20} className="text-chart-2 mx-auto mb-1" />
-              <p className="text-chart-2 font-black text-xl">52</p>
+              <p className="text-chart-2 font-black text-xl">{Math.floor(elapsed / 60)}</p>
               <p className="text-muted-foreground text-xs">Minutos</p>
             </div>
           </div>
@@ -100,10 +175,18 @@ export default function Treino() {
           >
             <ChevronLeft size={20} className="text-foreground" />
           </button>
-          <div>
+          <div className="flex-1">
             <h1 className="text-lg font-black text-foreground">Meus Treinos</h1>
             <p className="text-xs text-muted-foreground">Semana atual</p>
           </div>
+          {/* Botão Novo Treino */}
+          <button
+            onClick={handleNewWorkout}
+            className="flex items-center gap-1.5 bg-secondary border border-border rounded-xl px-3 py-2 transition-all active:scale-95"
+          >
+            <RefreshCw size={14} className="text-primary" />
+            <span className="text-xs font-bold text-foreground">Novo treino</span>
+          </button>
         </div>
 
         {/* Week days */}
@@ -139,12 +222,12 @@ export default function Treino() {
         <div className="flex items-start justify-between mb-3">
           <div>
             <p className="text-primary-foreground opacity-80 text-xs font-semibold uppercase tracking-wider">Hoje</p>
-            <h2 className="text-primary-foreground font-black text-xl">{todayWorkout.name}</h2>
+            <h2 className="text-primary-foreground font-black text-xl">{currentWorkout.name}</h2>
           </div>
           <div className="flex gap-3">
             <div className="flex items-center gap-1">
               <Clock size={14} className="text-primary-foreground opacity-80" />
-              <span className="text-primary-foreground text-xs font-bold opacity-80">{todayWorkout.duration}min</span>
+              <span className="text-primary-foreground text-xs font-bold opacity-80">{currentWorkout.duration}min</span>
             </div>
           </div>
         </div>
@@ -171,13 +254,16 @@ export default function Treino() {
             <Play size={18} className="mr-2" fill="currentColor" /> Iniciar Treino
           </Button>
         ) : (
-          <div className="flex gap-2">
-            <div
-              className="flex-1 h-12 rounded-2xl flex items-center justify-center gap-2 border-2 border-primary-foreground bg-primary-foreground/20"
-            >
-              <Timer size={16} className="text-primary-foreground" />
+          <div
+            className="w-full rounded-2xl border-2 border-primary-foreground bg-primary-foreground/20 px-5 py-3 flex items-center justify-between"
+          >
+            <div className="flex items-center gap-2">
+              <Timer size={18} className="text-primary-foreground" />
               <span className="text-primary-foreground font-bold text-sm">Em andamento</span>
             </div>
+            <span className="text-primary-foreground font-black text-2xl tracking-widest">
+              {formatTime(elapsed)}
+            </span>
           </div>
         )}
       </div>
