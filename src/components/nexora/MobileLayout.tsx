@@ -4,6 +4,7 @@ import {
   Home,
   Dumbbell,
   UtensilsCrossed,
+  TrendingUp,
   Bot,
   User,
 } from 'lucide-react';
@@ -17,6 +18,7 @@ const navItems = [
   { icon: Home, label: 'Início', path: '/dashboard' },
   { icon: Dumbbell, label: 'Treino', path: '/treino' },
   { icon: UtensilsCrossed, label: 'Nutri', path: '/nutri' },
+  { icon: TrendingUp, label: 'Progresso', path: '/progresso' },
   { icon: Bot, label: 'Coach', path: '/coach' },
   { icon: User, label: 'Perfil', path: '/perfil' },
 ];
@@ -49,21 +51,21 @@ export function MobileLayout({ children, hideNav = false }: MobileLayoutProps) {
                 <button
                   key={item.path}
                   onClick={() => navigate(item.path)}
-                  className="flex flex-col items-center justify-center gap-1 flex-1 h-full"
+                  className="flex flex-col items-center justify-center gap-0.5 flex-1 h-full"
                 >
                   <div
                     className={`flex items-center justify-center rounded-xl transition-all ${
-                      isActive ? 'bg-primary bg-opacity-15 px-4 py-1' : 'px-2 py-1'
+                      isActive ? 'bg-primary bg-opacity-15 px-3 py-1' : 'px-2 py-1'
                     }`}
                   >
                     <Icon
-                      size={22}
+                      size={20}
                       className={isActive ? 'text-primary' : 'text-muted-foreground'}
                       strokeWidth={isActive ? 2.5 : 1.8}
                     />
                   </div>
                   <span
-                    className={`text-xs font-bold leading-none ${
+                    className={`text-[10px] font-bold leading-none ${
                       isActive ? 'text-primary' : 'text-muted-foreground'
                     }`}
                   >
