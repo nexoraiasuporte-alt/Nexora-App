@@ -4,21 +4,13 @@ import {
   Home,
   Dumbbell,
   UtensilsCrossed,
-  Users,
-  User,
   Target,
-  Trophy,
-  ShoppingBag,
-  Wallet,
-  Bot,
-  TrendingUp,
+  Users,
 } from 'lucide-react';
 
 interface MobileLayoutProps {
   children: ReactNode;
-  title?: string;
   hideNav?: boolean;
-  showBack?: boolean;
 }
 
 const navItems = [
@@ -34,88 +26,55 @@ export function MobileLayout({ children, hideNav = false }: MobileLayoutProps) {
   const location = useLocation();
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-black">
-      {/* Phone frame */}
+    <div className="flex flex-col w-full min-h-screen bg-background">
+      {/* Content area */}
       <div
-        className="relative bg-background overflow-hidden flex flex-col"
-        style={{
-          width: '390px',
-          height: '844px',
-          borderRadius: '40px',
-          boxShadow: '0 0 0 2px rgba(255,255,255,0.08), 0 30px 80px rgba(0,0,0,0.8)',
-        }}
+        className="flex-1 overflow-y-auto overflow-x-hidden"
+        style={{ paddingBottom: hideNav ? 0 : '72px' }}
       >
-        {/* Content area */}
-        <div className="flex-1 overflow-y-auto overflow-x-hidden">
-          {children}
-        </div>
+        {children}
+      </div>
 
-        {/* Bottom navigation */}
-        {!hideNav && (
-          <div
-            className="flex-shrink-0 border-t border-border bg-card"
-            style={{ paddingBottom: '16px' }}
-          >
-            <div className="flex justify-around items-center pt-2">
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = location.pathname === item.path;
-                return (
-                  <button
-                    key={item.path}
-                    onClick={() => navigate(item.path)}
-                    className="flex flex-col items-center gap-1 px-3 py-1"
+      {/* Bottom Tab Navigation */}
+      {!hideNav && (
+        <div
+          className="fixed bottom-0 left-0 right-0 bg-card border-t border-border z-50"
+          style={{ paddingBottom: 'env(safe-area-inset-bottom, 8px)' }}
+        >
+          <div className="flex justify-around items-center h-16">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = location.pathname === item.path;
+              return (
+                <button
+                  key={item.path}
+                  onClick={() => navigate(item.path)}
+                  className="flex flex-col items-center justify-center gap-1 flex-1 h-full"
+                >
+                  <div
+                    className={`flex items-center justify-center rounded-xl transition-all ${
+                      isActive ? 'bg-primary bg-opacity-15 px-4 py-1' : 'px-2 py-1'
+                    }`}
                   >
                     <Icon
                       size={22}
                       className={isActive ? 'text-primary' : 'text-muted-foreground'}
                       strokeWidth={isActive ? 2.5 : 1.8}
                     />
-                    <span
-                      className={`text-xs font-semibold ${
-                        isActive ? 'text-primary' : 'text-muted-foreground'
-                      }`}
-                    >
-                      {item.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+                  </div>
+                  <span
+                    className={`text-xs font-bold leading-none ${
+                      isActive ? 'text-primary' : 'text-muted-foreground'
+                    }`}
+                  >
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
           </div>
-        )}
-      </div>
-
-      {/* Side quick nav (outside phone) */}
-      <div className="ml-4 flex flex-col gap-2">
-        {[
-          { icon: TrendingUp, label: 'Progresso', path: '/progresso' },
-          { icon: Trophy, label: 'Níveis', path: '/niveis' },
-          { icon: Wallet, label: 'Carteira', path: '/carteira' },
-          { icon: ShoppingBag, label: 'Loja', path: '/loja' },
-          { icon: Bot, label: 'IA Chat', path: '/ia' },
-          { icon: User, label: 'Perfil', path: '/perfil' },
-        ].map((item) => {
-          const Icon = item.icon;
-          const isActive = location.pathname === item.path;
-          return (
-            <button
-              key={item.path}
-              onClick={() => navigate(item.path)}
-              className={`flex flex-col items-center gap-1 p-2.5 rounded-xl transition-all ${
-                isActive
-                  ? 'bg-primary text-primary-foreground'
-                  : 'bg-card text-muted-foreground hover:text-foreground hover:bg-secondary'
-              }`}
-              style={{ width: '56px' }}
-              title={item.label}
-            >
-              <Icon size={18} />
-              <span className="text-xs font-semibold leading-tight text-center">{item.label}</span>
-            </button>
-          );
-        })}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -133,14 +92,14 @@ export function PageHeader({
 }) {
   const navigate = useNavigate();
   return (
-    <div className="flex items-center justify-between px-5 py-4">
+    <div className="flex items-center justify-between px-5 py-4 bg-background sticky top-0 z-10">
       <div className="flex items-center gap-3">
         {onBack && (
           <button
             onClick={() => navigate(-1)}
-            className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center"
+            className="w-9 h-9 rounded-full bg-secondary flex items-center justify-center"
           >
-            <span className="text-foreground text-lg leading-none">‹</span>
+            <span className="text-foreground text-xl leading-none font-bold">‹</span>
           </button>
         )}
         <div>
