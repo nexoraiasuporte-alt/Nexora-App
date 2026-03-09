@@ -1,16 +1,57 @@
-// Nota: O BrowserRouter está definido no main.tsx, então você pode usar Routes e Route diretamente aqui
-import { ThemeToggle } from "@/components/theme-toggle";
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { Toaster } from 'sonner';
+
+import SplashScreen from './pages/SplashScreen';
+import Onboarding from './pages/Onboarding';
+import Login from './pages/Login';
+import Dashboard from './pages/Dashboard';
+import Treino from './pages/Treino';
+import Nutricao from './pages/Nutricao';
+import Progresso from './pages/Progresso';
+import Comunidade from './pages/Comunidade';
+import Missoes from './pages/Missoes';
+import Niveis from './pages/Niveis';
+import Carteira from './pages/Carteira';
+import Loja from './pages/Loja';
+import Planos from './pages/Planos';
+import IAChat from './pages/IAChat';
+import Perfil from './pages/Perfil';
 
 export function App() {
   return (
-    <div className="relative min-h-screen">
-      <div className="absolute top-4 right-4 z-50">
-        <ThemeToggle />
-      </div>
-      <div className="flex items-center justify-center min-h-screen">
-        <h1 className="text-4xl font-bold">lasy</h1>
-      </div>
-    </div>
+    <>
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          style: {
+            background: 'var(--card)',
+            color: 'var(--foreground)',
+            border: '1px solid var(--border)',
+            borderRadius: '16px',
+            fontFamily: 'Nunito, sans-serif',
+            fontWeight: '600',
+          },
+        }}
+      />
+      <Routes>
+        <Route path="/" element={<SplashScreen />} />
+        <Route path="/onboarding" element={<Onboarding />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/treino" element={<Treino />} />
+        <Route path="/nutricao" element={<Nutricao />} />
+        <Route path="/progresso" element={<Progresso />} />
+        <Route path="/comunidade" element={<Comunidade />} />
+        <Route path="/missoes" element={<Missoes />} />
+        <Route path="/niveis" element={<Niveis />} />
+        <Route path="/carteira" element={<Carteira />} />
+        <Route path="/loja" element={<Loja />} />
+        <Route path="/planos" element={<Planos />} />
+        <Route path="/ia" element={<IAChat />} />
+        <Route path="/perfil" element={<Perfil />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
   );
 }
 
