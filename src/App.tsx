@@ -18,6 +18,7 @@ import IAChat from './pages/IAChat';
 import Coach from './pages/Coach';
 import NutriIA from './pages/NutriIA';
 import Perfil from './pages/Perfil';
+import QuizCraft from './pages/QuizCraft';
 
 export function App() {
   return (
@@ -39,6 +40,7 @@ export function App() {
         <Route path="/" element={<SplashScreen />} />
         <Route path="/onboarding" element={<Onboarding />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/quiz" element={<QuizCraft />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/treino" element={<Treino />} />
         <Route path="/nutricao" element={<Nutricao />} />

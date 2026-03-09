@@ -37,7 +37,7 @@ export default function Onboarding() {
     if (current < slides.length - 1) {
       setCurrent(current + 1);
     } else {
-      navigate('/login');
+      navigate('/quiz');
     }
   };
 
@@ -104,7 +104,7 @@ export default function Onboarding() {
         {current < slides.length - 1 && (
           <button
             className="w-full text-center text-muted-foreground text-sm mt-4 font-medium"
-            onClick={() => navigate('/login')}
+            onClick={() => navigate('/quiz')}
           >
             Pular
           </button>
