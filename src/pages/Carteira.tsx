@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, Wallet, Zap, TrendingUp, TrendingDown, ShoppingBag, Star, ArrowUpRight, ArrowDownLeft } from 'lucide-react';
+import { ChevronLeft, Wallet, Zap, TrendingUp, ShoppingBag, Star, ArrowUpRight, ArrowDownLeft } from 'lucide-react';
 import { MobileLayout } from '@/components/nexora/MobileLayout';
 import { mockUser, pointsHistory } from '@/lib/nexora-data';
 
