@@ -168,7 +168,7 @@ export const storeItems: StoreItem[] = [
   { id: '5', name: 'Coqueteleira', cost: 2500, category: 'Produto', minLevel: 'Ouro', image: '🥤' },
   { id: '6', name: 'Faixa Elástica', cost: 3000, category: 'Produto', minLevel: 'Ouro', image: '💪' },
   { id: '7', name: 'Whey Protein 1kg', cost: 5000, category: 'Suplemento', minLevel: 'Elite', image: '🥛' },
-  { id: '8', name: 'Pré-Treino', cost: 3500, category: 'Suplemento', minLevel: 'Ouro', image: '⚡' },
+  { id: '8', name: 'Pré-Treino', cost: 3500, category: 'Suplemento', minLevel: 'Elite', image: '⚡' },
 ];
 
 export const communityPosts: Post[] = [
