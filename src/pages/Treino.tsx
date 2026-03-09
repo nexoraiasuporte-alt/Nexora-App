@@ -22,6 +22,7 @@ export default function Treino() {
   const [activeExercise, setActiveExercise] = useState<number | null>(null);
   const [workoutStarted, setWorkoutStarted] = useState(false);
   const [completed, setCompleted] = useState(false);
+  const [activeDay, setActiveDay] = useState<number>(0);
 
   const completedCount = exercises.filter((e) => e.done).length;
   const progress = (completedCount / exercises.length) * 100;
@@ -108,22 +109,27 @@ export default function Treino() {
         {/* Week days */}
         <div className="flex gap-2 overflow-x-auto pb-1">
           {weekDays.map((d, i) => (
-            <div
+            <button
               key={i}
-              className={`flex-shrink-0 flex flex-col items-center rounded-xl p-2 min-w-[46px] ${
-                i === 0 ? 'bg-primary' : d.done ? 'bg-primary bg-opacity-30' : 'bg-secondary'
+              onClick={() => setActiveDay(i)}
+              style={{
+                outline: activeDay === i ? '2px solid var(--primary)' : 'none',
+                outlineOffset: '0px',
+              }}
+              className={`flex-shrink-0 flex flex-col items-center rounded-xl p-2 min-w-[46px] transition-all ${
+                activeDay === i ? 'bg-primary' : d.done ? 'bg-primary/30' : 'bg-secondary'
               }`}
             >
-              <span className={`text-xs font-bold ${i === 0 ? 'text-primary-foreground' : 'text-muted-foreground'}`}>
+              <span className={`text-xs font-bold ${activeDay === i ? 'text-primary-foreground' : 'text-muted-foreground'}`}>
                 {d.day}
               </span>
-              <span className={`text-xs font-semibold mt-0.5 ${i === 0 ? 'text-primary-foreground' : 'text-foreground'}`}>
+              <span className={`text-xs font-semibold mt-0.5 ${activeDay === i ? 'text-primary-foreground' : 'text-foreground'}`}>
                 {d.label}
               </span>
-              {d.done && i !== 0 && (
+              {d.done && activeDay !== i && (
                 <Check size={10} className="text-primary mt-0.5" />
               )}
-            </div>
+            </button>
           ))}
         </div>
       </div>
