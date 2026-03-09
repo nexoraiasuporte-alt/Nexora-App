@@ -25,18 +25,6 @@ export default function Login() {
           boxShadow: '0 0 0 2px rgba(255,255,255,0.08), 0 30px 80px rgba(0,0,0,0.8)',
         }}
       >
-        {/* Status bar */}
-        <div className="flex justify-between items-center px-8 pt-3 pb-1 flex-shrink-0">
-          <span className="text-xs font-bold text-foreground">9:41</span>
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-black rounded-b-2xl" style={{ width: '120px', height: '32px' }} />
-          <div className="flex gap-0.5">
-            <div className="w-1 h-2 bg-foreground rounded-sm opacity-40" />
-            <div className="w-1 h-2.5 bg-foreground rounded-sm opacity-60" />
-            <div className="w-1 h-3 bg-foreground rounded-sm opacity-80" />
-            <div className="w-1 h-3.5 bg-foreground rounded-sm" />
-          </div>
-        </div>
-
         {/* Header */}
         <div className="flex flex-col items-center pt-10 pb-8">
           <div className="flex items-center gap-2 mb-2">

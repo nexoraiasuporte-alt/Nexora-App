@@ -45,26 +45,6 @@ export function MobileLayout({ children, hideNav = false }: MobileLayoutProps) {
           boxShadow: '0 0 0 2px rgba(255,255,255,0.08), 0 30px 80px rgba(0,0,0,0.8)',
         }}
       >
-        {/* Status bar */}
-        <div className="flex justify-between items-center px-8 pt-3 pb-1 flex-shrink-0">
-          <span className="text-xs font-bold text-foreground">9:41</span>
-          <div
-            className="absolute top-0 left-1/2 -translate-x-1/2 bg-black rounded-b-2xl"
-            style={{ width: '120px', height: '32px' }}
-          />
-          <div className="flex gap-1 items-center">
-            <div className="flex gap-0.5">
-              <div className="w-1 h-2 bg-foreground rounded-sm opacity-40" />
-              <div className="w-1 h-2.5 bg-foreground rounded-sm opacity-60" />
-              <div className="w-1 h-3 bg-foreground rounded-sm opacity-80" />
-              <div className="w-1 h-3.5 bg-foreground rounded-sm" />
-            </div>
-            <div className="w-4 h-2.5 border border-foreground rounded-sm ml-1 flex items-center pr-0.5">
-              <div className="w-2.5 h-1.5 bg-primary rounded-xs ml-0.5" />
-            </div>
-          </div>
-        </div>
-
         {/* Content area */}
         <div className="flex-1 overflow-y-auto overflow-x-hidden">
           {children}
