@@ -5,7 +5,7 @@ import {
   Dumbbell,
   UtensilsCrossed,
   Target,
-  Users,
+  User,
 } from 'lucide-react';
 
 interface MobileLayoutProps {
@@ -18,7 +18,7 @@ const navItems = [
   { icon: Dumbbell, label: 'Treino', path: '/treino' },
   { icon: UtensilsCrossed, label: 'Nutrição', path: '/nutricao' },
   { icon: Target, label: 'Missões', path: '/missoes' },
-  { icon: Users, label: 'Social', path: '/comunidade' },
+  { icon: User, label: 'Perfil', path: '/perfil' },
 ];
 
 export function MobileLayout({ children, hideNav = false }: MobileLayoutProps) {
