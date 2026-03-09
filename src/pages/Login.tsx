@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Mail, Lock, Zap, Eye, EyeOff } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+
+const LOGO_URL = 'https://pub-c0bfb119504542e0b2e6ebc8f6b3b1df.r2.dev/user-uploads/user_35OdVWeyeILxxAPeIaNYaH9emCj/c1da2be1-e95c-44d0-b037-09a5d1b849dd.png';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -17,13 +19,13 @@ export default function Login() {
   return (
     <div className="flex flex-col min-h-screen w-full bg-background">
       {/* Header */}
-      <div className="flex flex-col items-center pt-14 pb-8 px-6">
-        <div className="flex items-center gap-2 mb-2">
-          <div className="flex items-center justify-center rounded-2xl bg-primary" style={{ width: '44px', height: '44px' }}>
-            <Zap size={24} className="text-primary-foreground" fill="currentColor" />
-          </div>
-          <span className="text-2xl font-black text-foreground tracking-tight">NEXORA</span>
-        </div>
+      <div className="flex flex-col items-center pt-12 pb-8 px-6">
+        <img
+          src={LOGO_URL}
+          alt="Nexora"
+          className="rounded-2xl mb-3"
+          style={{ width: '80px', height: '80px', objectFit: 'cover' }}
+        />
         <p className="text-muted-foreground text-sm font-medium">Treine. Evolua. Ganhe Recompensas.</p>
       </div>
 

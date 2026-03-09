@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Zap } from 'lucide-react';
+
+const LOGO_URL = 'https://pub-c0bfb119504542e0b2e6ebc8f6b3b1df.r2.dev/user-uploads/user_35OdVWeyeILxxAPeIaNYaH9emCj/c1da2be1-e95c-44d0-b037-09a5d1b849dd.png';
 
 export default function SplashScreen() {
   const navigate = useNavigate();
@@ -14,28 +15,15 @@ export default function SplashScreen() {
 
   return (
     <div className="relative flex flex-col items-center justify-center min-h-screen w-full bg-background">
-      {/* Logo area */}
-      <div className="flex flex-col items-center gap-6 animate-in fade-in duration-700">
-        <div
-          className="flex items-center justify-center rounded-3xl bg-primary shadow-lg"
-          style={{ width: '96px', height: '96px' }}
-        >
-          <Zap size={52} className="text-primary-foreground" fill="currentColor" />
-        </div>
+      <div className="flex flex-col items-center gap-4 animate-in fade-in duration-700">
+        <img
+          src={LOGO_URL}
+          alt="Nexora"
+          className="rounded-3xl shadow-lg"
+          style={{ width: '180px', height: '180px', objectFit: 'cover' }}
+        />
 
-        <div className="text-center">
-          <h1
-            className="text-6xl font-black text-foreground tracking-tight"
-            style={{ letterSpacing: '-2px' }}
-          >
-            NEXORA
-          </h1>
-          <p className="text-muted-foreground text-sm font-medium mt-2 tracking-widest uppercase">
-            Treine. Evolua. Ganhe.
-          </p>
-        </div>
-
-        <div className="flex gap-2 mt-8">
+        <div className="flex gap-2 mt-6">
           {[0, 1, 2].map((i) => (
             <div
               key={i}

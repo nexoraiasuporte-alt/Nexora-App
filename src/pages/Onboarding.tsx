@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Dumbbell, Trophy, Apple, ChevronRight, Zap } from 'lucide-react';
+import { Dumbbell, Trophy, Apple, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+
+const LOGO_URL = 'https://pub-c0bfb119504542e0b2e6ebc8f6b3b1df.r2.dev/user-uploads/user_35OdVWeyeILxxAPeIaNYaH9emCj/c1da2be1-e95c-44d0-b037-09a5d1b849dd.png';
 
 const slides = [
   {
@@ -42,11 +44,13 @@ export default function Onboarding() {
   return (
     <div className="flex flex-col min-h-screen w-full bg-background">
       {/* Top logo */}
-      <div className="flex justify-center pt-14 pb-2">
-        <div className="flex items-center gap-2">
-          <Zap size={20} className="text-primary" fill="currentColor" />
-          <span className="text-lg font-black text-foreground tracking-tight">NEXORA</span>
-        </div>
+      <div className="flex justify-center pt-12 pb-2">
+        <img
+          src={LOGO_URL}
+          alt="Nexora"
+          className="rounded-2xl"
+          style={{ width: '80px', height: '80px', objectFit: 'cover' }}
+        />
       </div>
 
       {/* Slide content */}
