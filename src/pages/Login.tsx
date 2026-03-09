@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Mail, Lock, Eye, EyeOff } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Mail, Lock, Eye, EyeOff, Zap } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 
 const LOGO_URL = 'https://pub-c0bfb119504542e0b2e6ebc8f6b3b1df.r2.dev/user-uploads/user_35OdVWeyeILxxAPeIaNYaH9emCj/c1da2be1-e95c-44d0-b037-09a5d1b849dd.png';
@@ -17,42 +16,107 @@ export default function Login() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen w-full bg-background">
+    <div
+      className="flex flex-col min-h-screen w-full"
+      style={{ background: 'oklch(0.07 0.008 264)' }}
+    >
+      {/* Background grid */}
+      <div
+        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        style={{
+          backgroundImage: `
+            linear-gradient(oklch(0.62 0.22 252) 1px, transparent 1px),
+            linear-gradient(90deg, oklch(0.62 0.22 252) 1px, transparent 1px)
+          `,
+          backgroundSize: '40px 40px',
+        }}
+      />
+
       {/* Header */}
-      <div className="flex flex-col items-center pt-12 pb-8 px-6">
-        <img
-          src={LOGO_URL}
-          alt="Nexora"
-          className="rounded-2xl mb-3"
-          style={{ width: '80px', height: '80px', objectFit: 'cover' }}
-        />
-        <p className="text-muted-foreground text-sm font-medium">Treine. Evolua. Ganhe Recompensas.</p>
+      <div className="flex flex-col items-center pt-14 pb-8 px-6 relative z-10">
+        {/* Glow behind logo */}
+        <div className="relative mb-4">
+          <div
+            className="absolute -inset-4 rounded-3xl"
+            style={{
+              background: 'oklch(0.62 0.22 252 / 0.06)',
+              boxShadow: '0 0 30px oklch(0.62 0.22 252 / 0.2), 0 0 60px oklch(0.42 0.22 298 / 0.1)',
+              filter: 'blur(8px)',
+            }}
+          />
+          <img
+            src={LOGO_URL}
+            alt="Nexora"
+            className="relative rounded-2xl"
+            style={{
+              width: '72px',
+              height: '72px',
+              objectFit: 'cover',
+              border: '1px solid oklch(0.62 0.22 252 / 0.35)',
+            }}
+          />
+        </div>
+
+        <h1
+          className="text-2xl font-black tracking-widest mb-1"
+          style={{
+            color: 'oklch(0.72 0.22 252)',
+            textShadow: '0 0 16px oklch(0.72 0.22 252 / 0.4)',
+            letterSpacing: '0.12em',
+          }}
+        >
+          NEXORA
+        </h1>
+        <p
+          className="text-xs font-semibold tracking-widest uppercase"
+          style={{ color: 'oklch(0.45 0.02 264)' }}
+        >
+          Treine. Evolua. Ganhe Recompensas.
+        </p>
       </div>
 
       {/* Form */}
-      <div className="flex-1 px-6 flex flex-col">
-        <h2 className="text-2xl font-black text-foreground mb-6">Entrar na conta</h2>
+      <div className="flex-1 px-6 flex flex-col relative z-10">
+        <h2 className="text-xl font-black text-foreground mb-6">Entrar na conta</h2>
 
         <div className="space-y-4">
           <div className="relative">
-            <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+            <Mail
+              size={18}
+              className="absolute left-4 top-1/2 -translate-y-1/2"
+              style={{ color: 'oklch(0.62 0.22 252)' }}
+            />
             <Input
               type="email"
               placeholder="seu@email.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="h-14 pl-12 bg-secondary border-border rounded-2xl text-foreground placeholder:text-muted-foreground text-base"
+              className="h-14 pl-12 rounded-2xl text-base placeholder:text-muted-foreground"
+              style={{
+                background: 'oklch(0.13 0.013 264)',
+                border: '1px solid oklch(0.62 0.22 252 / 0.2)',
+                color: 'oklch(0.97 0 0)',
+              }}
             />
           </div>
 
           <div className="relative">
-            <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+            <Lock
+              size={18}
+              className="absolute left-4 top-1/2 -translate-y-1/2"
+              style={{ color: 'oklch(0.42 0.22 298)' }}
+            />
             <Input
               type={showPass ? 'text' : 'password'}
               placeholder="Senha"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="h-14 pl-12 pr-12 bg-secondary border-border rounded-2xl text-foreground placeholder:text-muted-foreground text-base"
+              className="h-14 pl-12 pr-12 rounded-2xl text-base placeholder:text-muted-foreground"
+              style={{
+                background: 'oklch(0.13 0.013 264)',
+                border: '1px solid oklch(0.42 0.22 298 / 0.2)',
+                color: 'oklch(0.97 0 0)',
+              }}
             />
             <button
               onClick={() => setShowPass(!showPass)}
@@ -62,23 +126,39 @@ export default function Login() {
             </button>
           </div>
 
-          <button className="text-primary text-sm font-semibold self-end block text-right w-full">
+          <button
+            className="text-sm font-semibold self-end block text-right w-full"
+            style={{ color: 'oklch(0.72 0.22 252)' }}
+          >
             Esqueceu a senha?
           </button>
         </div>
 
-        <Button
+        {/* CTA Button */}
+        <button
           onClick={handleLogin}
-          className="w-full h-14 text-base font-bold rounded-2xl bg-primary text-primary-foreground mt-6"
+          className="w-full h-14 text-base font-black rounded-2xl mt-6 flex items-center justify-center gap-2 transition-all active:scale-95"
+          style={{
+            background: 'oklch(0.62 0.22 252)',
+            color: 'oklch(0.97 0 0)',
+            boxShadow: '0 0 20px oklch(0.62 0.22 252 / 0.35), 0 4px 16px oklch(0.62 0.22 252 / 0.2)',
+          }}
         >
+          <Zap size={18} fill="currentColor" />
           Entrar
-        </Button>
+        </button>
 
         {/* Divider */}
         <div className="flex items-center gap-4 my-6">
-          <div className="flex-1 h-px bg-border" />
+          <div
+            className="flex-1 h-px"
+            style={{ background: 'oklch(0.20 0.018 264)' }}
+          />
           <span className="text-muted-foreground text-sm">ou entre com</span>
-          <div className="flex-1 h-px bg-border" />
+          <div
+            className="flex-1 h-px"
+            style={{ background: 'oklch(0.20 0.018 264)' }}
+          />
         </div>
 
         {/* Social login */}
@@ -87,7 +167,11 @@ export default function Login() {
             <button
               key={provider}
               onClick={() => navigate('/dashboard')}
-              className="flex-1 h-14 bg-secondary border border-border rounded-2xl flex items-center justify-center gap-2 font-semibold text-foreground text-sm"
+              className="flex-1 h-14 rounded-2xl flex items-center justify-center gap-2 font-semibold text-foreground text-sm transition-all active:scale-95"
+              style={{
+                background: 'oklch(0.13 0.013 264)',
+                border: '1px solid oklch(0.20 0.018 264)',
+              }}
             >
               {provider === 'Google' ? (
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
@@ -108,7 +192,11 @@ export default function Login() {
 
         <p className="text-center text-muted-foreground text-sm mt-8 pb-10">
           Não tem conta?{' '}
-          <button onClick={() => navigate('/dashboard')} className="text-primary font-bold">
+          <button
+            onClick={() => navigate('/dashboard')}
+            className="font-black"
+            style={{ color: 'oklch(0.72 0.22 252)' }}
+          >
             Criar agora
           </button>
         </p>
