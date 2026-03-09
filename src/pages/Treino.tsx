@@ -181,12 +181,14 @@ export default function Treino() {
           {exercises.map((exercise, index) => (
             <button
               key={index}
-              className={`w-full text-left rounded-2xl p-4 border-2 transition-all ${
+              style={{
+                outline: activeExercise === index && !exercise.done ? '2px solid var(--primary)' : 'none',
+                outlineOffset: '0px',
+              }}
+              className={`w-full text-left rounded-2xl p-4 border transition-all ${
                 exercise.done
-                  ? 'bg-primary bg-opacity-15 border-primary border-opacity-30'
-                  : activeExercise === index
-                  ? 'bg-card border-primary'
-                  : 'bg-card border-transparent'
+                  ? 'bg-primary/15 border-primary/30'
+                  : 'bg-card border-border'
               }`}
               onClick={() => {
                 setActiveExercise(activeExercise === index ? null : index);
