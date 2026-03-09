@@ -172,7 +172,9 @@ export default function Treino() {
           </Button>
         ) : (
           <div className="flex gap-2">
-            <div className="flex-1 h-12 bg-primary-foreground bg-opacity-20 rounded-2xl flex items-center justify-center gap-2">
+            <div
+              className="flex-1 h-12 rounded-2xl flex items-center justify-center gap-2 border-2 border-primary-foreground bg-primary-foreground/20"
+            >
               <Timer size={16} className="text-primary-foreground" />
               <span className="text-primary-foreground font-bold text-sm">Em andamento</span>
             </div>
