@@ -267,10 +267,13 @@ export default function Notificacoes() {
               const cfg = typeConfig[notif.type];
               const Icon = cfg.icon;
               return (
-                <button
+                <div
                   key={notif.id}
                   onClick={() => markRead(notif.id)}
-                  className={`w-full text-left bg-card border rounded-2xl px-4 py-3.5 flex items-start gap-3 transition-all relative ${
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => e.key === 'Enter' && markRead(notif.id)}
+                  className={`w-full text-left bg-card border rounded-2xl px-4 py-3.5 flex items-start gap-3 transition-all relative cursor-pointer ${
                     notif.read ? 'border-border opacity-70' : 'border-primary/20'
                   }`}
                 >
@@ -288,7 +291,7 @@ export default function Notificacoes() {
                   </div>
 
                   {/* Texto */}
-                  <div className="flex-1 min-w-0 pr-4">
+                  <div className="flex-1 min-w-0 pr-8">
                     <p className={`text-sm font-bold leading-snug ${notif.read ? 'text-muted-foreground' : 'text-foreground'}`}>
                       {notif.title}
                     </p>
@@ -306,12 +309,13 @@ export default function Notificacoes() {
                       e.stopPropagation();
                       deleteNotif(notif.id);
                     }}
-                    className="absolute bottom-3 right-4 w-6 h-6 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-secondary"
-                    style={{ opacity: 0.35 }}
+                    className="absolute bottom-3 right-3 w-7 h-7 rounded-lg flex items-center justify-center hover:bg-secondary transition-colors"
+                    style={{ opacity: 0.4 }}
+                    aria-label="Deletar notificação"
                   >
-                    <Trash2 size={12} className="text-muted-foreground" />
+                    <Trash2 size={13} className="text-muted-foreground" />
                   </button>
-                </button>
+                </div>
               );
             })}
           </div>
