@@ -55,6 +55,7 @@ export default function Dashboard() {
           </div>
           <div className="flex items-center gap-2">
             <button
+              onClick={() => navigate('/notificacoes')}
               className="w-10 h-10 rounded-full flex items-center justify-center relative"
               style={{
                 background: 'oklch(0.13 0.013 264)',
