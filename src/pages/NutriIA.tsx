@@ -298,9 +298,25 @@ export default function NutriIA() {
             {new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'short' })}
           </p>
         </div>
-        <div className="flex items-center gap-1.5 bg-primary bg-opacity-15 px-3 py-1.5 rounded-full">
-          <Zap size={13} className="text-primary" />
-          <span className="text-primary text-xs font-bold">IA Ativa</span>
+        <div
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full"
+          style={{
+            background: 'oklch(0.62 0.22 252 / 0.2)',
+            border: '1px solid oklch(0.62 0.22 252 / 0.5)',
+            boxShadow: '0 0 10px oklch(0.62 0.22 252 / 0.35)',
+          }}
+        >
+          <Zap
+            size={13}
+            fill="currentColor"
+            style={{ color: 'oklch(0.80 0.22 252)', filter: 'drop-shadow(0 0 4px oklch(0.72 0.22 252 / 0.8))' }}
+          />
+          <span
+            className="text-xs font-black"
+            style={{ color: 'oklch(0.92 0.18 252)', textShadow: '0 0 8px oklch(0.72 0.22 252 / 0.6)' }}
+          >
+            IA Ativa
+          </span>
         </div>
       </div>
 
