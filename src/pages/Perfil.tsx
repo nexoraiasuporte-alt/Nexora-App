@@ -101,7 +101,7 @@ export default function Perfil() {
   const menuItems = [
     { label: 'Editar Perfil', icon: Pencil, action: openEditModal },
     { label: 'Notificações', icon: Bell, action: () => navigate('/notificacoes') },
-    { label: 'Privacidade', icon: Shield, action: () => toast('Em breve!') },
+    { label: 'Privacidade', icon: Shield, action: () => navigate('/privacidade') },
     { label: 'Suporte', icon: HelpCircle, action: () => toast('Em breve!') },
   ];
 

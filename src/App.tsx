@@ -20,6 +20,7 @@ import NutriIA from './pages/NutriIA';
 import Perfil from './pages/Perfil';
 import QuizCraft from './pages/QuizCraft';
 import Notificacoes from './pages/Notificacoes';
+import Privacidade from './pages/Privacidade';
 
 export function App() {
   return (
@@ -57,6 +58,7 @@ export function App() {
         <Route path="/nutri" element={<NutriIA />} />
         <Route path="/perfil" element={<Perfil />} />
         <Route path="/notificacoes" element={<Notificacoes />} />
+        <Route path="/privacidade" element={<Privacidade />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>
