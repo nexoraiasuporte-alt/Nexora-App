@@ -100,3 +100,9 @@ coverage/
 # Lasy internal
 .claude
 .lasy
+
+# Environment variables (sensitive keys - never commit)
+.env
+.env.local
+.env.*.local
+.env.production
