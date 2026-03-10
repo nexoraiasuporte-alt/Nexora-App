@@ -102,7 +102,7 @@ export default function Perfil() {
     { label: 'Editar Perfil', icon: Pencil, action: openEditModal },
     { label: 'Notificações', icon: Bell, action: () => navigate('/notificacoes') },
     { label: 'Privacidade', icon: Shield, action: () => navigate('/privacidade') },
-    { label: 'Suporte', icon: HelpCircle, action: () => toast('Em breve!') },
+    { label: 'Suporte', icon: HelpCircle, action: () => navigate('/suporte') },
   ];
 
   return (

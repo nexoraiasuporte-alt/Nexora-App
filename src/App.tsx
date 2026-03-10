@@ -21,6 +21,9 @@ import Perfil from './pages/Perfil';
 import QuizCraft from './pages/QuizCraft';
 import Notificacoes from './pages/Notificacoes';
 import Privacidade from './pages/Privacidade';
+import Suporte from './pages/Suporte';
+import AdminLogin from './pages/AdminLogin';
+import AdminDashboard from './pages/AdminDashboard';
 
 export function App() {
   return (
@@ -59,6 +62,9 @@ export function App() {
         <Route path="/perfil" element={<Perfil />} />
         <Route path="/notificacoes" element={<Notificacoes />} />
         <Route path="/privacidade" element={<Privacidade />} />
+        <Route path="/suporte" element={<Suporte />} />
+        <Route path="/admin" element={<AdminLogin />} />
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>
